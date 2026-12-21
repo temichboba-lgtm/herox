@@ -1,21 +1,42 @@
 
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>HEROX — Интернет-магазин шин</title>
+
+    <meta name="description" content="HEROX — демонстрационный интернет-магазин зимних, летних и всесезонных автомобильных шин.">
+
+    <meta name="theme-color" content="#f26419">
+
+    <!-- Иконка сайта -->
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=3">
+
+    <!-- Стили -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- JavaScript -->
     <script src="script.js" defer></script>
 </head>
+
 <body>
+
+    <!-- Верхняя панель -->
 
     <div class="top-bar">
         HEROX — Надёжность на каждой дороге
     </div>
 
+    <!-- Навигация -->
+
     <header>
-        <a class="logo" href="#">HEROX<span>.</span></a>
+
+        <a class="logo" href="#">
+            HEROX<span>.</span>
+        </a>
 
         <nav>
             <a href="#">Главная</a>
@@ -26,61 +47,116 @@
         <button id="cart-open">
             🛒 Корзина (<span id="cart-count">0</span>)
         </button>
+
     </header>
 
+    <!-- Преимущества -->
+
     <div class="advantages">
+
         <div>✓ Широкий ассортимент</div>
+
         <div>✓ Удобный выбор</div>
+
         <div>✓ Современный дизайн</div>
+
         <div>✓ Поддержка клиентов</div>
+
     </div>
 
-    <main>
-        <span class="hero-label">HEROX PERFORMANCE</span>
+    <!-- Главный баннер -->
 
-        <h1>Надёжность на каждой дороге.</h1>
+    <main>
+
+        <span class="hero-label">
+            HEROX PERFORMANCE
+        </span>
+
+        <h1>
+            Надёжность на каждой дороге.
+        </h1>
 
         <p>
             Современные автомобильные шины
             для любого сезона.
         </p>
 
-        <button id="catalog-open">Выбрать шины →</button>
+        <button id="catalog-open">
+            Выбрать шины →
+        </button>
+
     </main>
+
+    <!-- Каталог товаров -->
 
     <section class="catalog" id="catalog">
 
         <h2>Наша продукция</h2>
 
         <div class="filters">
+
             <input
                 type="search"
                 id="search"
                 placeholder="Поиск шин..."
+                aria-label="Поиск шин"
             >
 
-            <select id="season-filter">
-                <option value="all">Все сезоны</option>
-                <option value="winter">Зимние</option>
-                <option value="summer">Летние</option>
-                <option value="allseason">Всесезонные</option>
+            <select id="season-filter" aria-label="Сезон">
+
+                <option value="all">
+                    Все сезоны
+                </option>
+
+                <option value="winter">
+                    Зимние
+                </option>
+
+                <option value="summer">
+                    Летние
+                </option>
+
+                <option value="allseason">
+                    Всесезонные
+                </option>
+
             </select>
 
-            <select id="sort">
-                <option value="default">Сортировка</option>
-                <option value="low">Сначала дешевле</option>
-                <option value="high">Сначала дороже</option>
+            <select id="sort" aria-label="Сортировка">
+
+                <option value="default">
+                    Сортировка
+                </option>
+
+                <option value="low">
+                    Сначала дешевле
+                </option>
+
+                <option value="high">
+                    Сначала дороже
+                </option>
+
             </select>
+
         </div>
+
+        <!-- Товары загружаются через JavaScript -->
 
         <div class="products" id="products"></div>
 
     </section>
 
-    <section class="about" id="about">
-        <span class="hero-label">О КОМПАНИИ</span>
+    <!-- О компании -->
 
-        <h2>HEROX — движение вперёд.</h2>
+    <section class="about" id="about">
+
+        <span class="hero-label">
+            О КОМПАНИИ
+        </span>
+
+        <h2>
+            HEROX — движение вперёд.
+        </h2>
 
         <p>
             HEROX — концепция современного бренда
@@ -90,23 +166,38 @@
         </p>
 
         <p>
-            Этот интернет-магазин является
+            Интернет-магазин HEROX является
             демонстрационным учебным проектом.
         </p>
+
     </section>
 
+    <!-- Нижняя часть сайта -->
+
     <footer>
+
         <h2>HEROX.</h2>
-        <p>Надёжность на каждой дороге.</p>
-        <p>© 2026 HEROX. Демонстрационный магазин.</p>
+
+        <p>
+            Надёжность на каждой дороге.
+        </p>
+
+        <p>
+            © 2026 HEROX. Демонстрационный магазин.
+        </p>
+
     </footer>
 
-    <!-- Описание товара -->
+    <!-- Окно информации о товаре -->
 
     <div class="modal" id="modal">
+
         <div class="modal-content">
 
-            <button class="close" id="modal-close">×</button>
+            <button class="close" id="modal-close"
+                    aria-label="Закрыть">
+                ×
+            </button>
 
             <img id="modal-image" alt="Шина">
 
@@ -116,12 +207,15 @@
 
             <div class="modal-price" id="modal-price"></div>
 
-            <button id="modal-add">В корзину</button>
+            <button id="modal-add">
+                В корзину
+            </button>
 
         </div>
+
     </div>
 
-    <!-- Затемнение корзины -->
+    <!-- Затемнение фона -->
 
     <div class="overlay" id="overlay"></div>
 
@@ -130,29 +224,42 @@
     <aside class="cart-panel" id="cart-panel">
 
         <div class="cart-header">
+
             <h2>Корзина</h2>
-            <button id="cart-close">×</button>
+
+            <button id="cart-close" aria-label="Закрыть корзину">
+                ×
+            </button>
+
         </div>
 
         <div id="cart-items"></div>
 
         <div class="cart-bottom">
+
             <h3>
                 Итого:
                 <span id="cart-total">0</span> ₴
             </h3>
 
-            <button id="checkout">Оформить заказ</button>
-            <button id="clear-cart">Очистить корзину</button>
+            <button id="checkout">
+                Оформить заказ
+            </button>
+
+            <button id="clear-cart">
+                Очистить корзину
+            </button>
+
         </div>
 
     </aside>
 
-    <!-- Уведомление -->
+    <!-- Уведомления -->
 
-    <div class="notification" id="notification">
+    <div class="notification" id="notification" role="status">
         Товар добавлен в корзину
     </div>
 
 </body>
+
 </html>
