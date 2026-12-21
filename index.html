@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEROX — Интернет-магазин шин</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div class="top-bar">
+        HEROX — Надёжность на каждой дороге
+    </div>
+
+    <header>
+        <a class="logo" href="#">HEROX<span>.</span></a>
+
+        <nav>
+            <a href="#">Главная</a>
+            <a href="#catalog">Продукция</a>
+            <a href="#about">О компании</a>
+        </nav>
+
+        <button id="cart-open">
+            🛒 Корзина (<span id="cart-count">0</span>)
+        </button>
+    </header>
+
+    <div class="advantages">
+        <div>✓ Широкий ассортимент</div>
+        <div>✓ Удобный выбор</div>
+        <div>✓ Современный дизайн</div>
+        <div>✓ Поддержка клиентов</div>
+    </div>
+
+    <main>
+        <span class="hero-label">HEROX PERFORMANCE</span>
+
+        <h1>Надёжность на каждой дороге.</h1>
+
+        <p>
+            Современные автомобильные шины
+            для любого сезона.
+        </p>
+
+        <button id="catalog-open">Выбрать шины →</button>
+    </main>
+
+    <section class="catalog" id="catalog">
+
+        <h2>Наша продукция</h2>
+
+        <div class="filters">
+            <input
+                type="search"
+                id="search"
+                placeholder="Поиск шин..."
+            >
+
+            <select id="season-filter">
+                <option value="all">Все сезоны</option>
+                <option value="winter">Зимние</option>
+                <option value="summer">Летние</option>
+                <option value="allseason">Всесезонные</option>
+            </select>
+
+            <select id="sort">
+                <option value="default">Сортировка</option>
+                <option value="low">Сначала дешевле</option>
+                <option value="high">Сначала дороже</option>
+            </select>
+        </div>
+
+        <div class="products" id="products"></div>
+
+    </section>
+
+    <section class="about" id="about">
+        <span class="hero-label">О КОМПАНИИ</span>
+
+        <h2>HEROX — движение вперёд.</h2>
+
+        <p>
+            HEROX — концепция современного бренда
+            автомобильных шин. Наша цель —
+            объединить комфорт, современные технологии
+            и удобный выбор продукции.
+        </p>
+
+        <p>
+            Этот интернет-магазин является
+            демонстрационным учебным проектом.
+        </p>
+    </section>
+
+    <footer>
+        <h2>HEROX.</h2>
+        <p>Надёжность на каждой дороге.</p>
+        <p>© 2026 HEROX. Демонстрационный магазин.</p>
+    </footer>
+
+    <!-- Описание товара -->
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+
+            <button class="close" id="modal-close">×</button>
+
+            <img id="modal-image" alt="Шина">
+
+            <h2 id="modal-title"></h2>
+
+            <p id="modal-description"></p>
+
+            <div class="modal-price" id="modal-price"></div>
+
+            <button id="modal-add">В корзину</button>
+
+        </div>
+    </div>
+
+    <!-- Затемнение корзины -->
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Корзина -->
+
+    <aside class="cart-panel" id="cart-panel">
+
+        <div class="cart-header">
+            <h2>Корзина</h2>
+            <button id="cart-close">×</button>
+        </div>
+
+        <div id="cart-items"></div>
+
+        <div class="cart-bottom">
+            <h3>
+                Итого:
+                <span id="cart-total">0</span> ₴
+            </h3>
+
+            <button id="checkout">Оформить заказ</button>
+            <button id="clear-cart">Очистить корзину</button>
+        </div>
+
+    </aside>
+
+    <!-- Уведомление -->
+
+    <div class="notification" id="notification">
+        Товар добавлен в корзину
+    </div>
+
+</body>
+</html>

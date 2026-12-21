@@ -1,0 +1,547 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --orange: #f26419;
+    --dark: #171717;
+    --gray: #777777;
+    --light: #f5f5f5;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: white;
+    color: var(--dark);
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    background: var(--orange);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 15px 24px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+button:hover {
+    background: #d94e0a;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Верхняя полоса */
+
+.top-bar {
+    background: #111111;
+    color: white;
+    padding: 12px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Шапка */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    border-bottom: 1px solid #eeeeee;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-decoration: none;
+    color: var(--dark);
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #555555;
+    transition: 0.25s;
+}
+
+nav a:hover {
+    color: var(--orange);
+}
+
+/* Преимущества */
+
+.advantages {
+    width: 85%;
+    margin: 25px auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.advantages div {
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Главный баннер */
+
+main {
+    width: 85%;
+    min-height: 550px;
+    margin: 30px auto;
+    padding: 60px;
+    border-radius: 25px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,0.85),
+            rgba(0,0,0,0.15)
+        ),
+        url("banner.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-label {
+    color: var(--orange);
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+main h1 {
+    font-size: clamp(36px, 5vw, 65px);
+    color: white;
+    max-width: 750px;
+    margin-bottom: 25px;
+}
+
+main p {
+    color: #dddddd;
+    font-size: 20px;
+    line-height: 1.6;
+    max-width: 500px;
+    margin-bottom: 30px;
+}
+
+main button {
+    border-radius: 50px;
+    font-weight: bold;
+}
+
+/* Каталог */
+
+.catalog {
+    width: 85%;
+    margin: 70px auto;
+    scroll-margin-top: 110px;
+}
+
+.catalog h2 {
+    font-size: 36px;
+    margin-bottom: 30px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.filters input,
+.filters select {
+    padding: 15px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    background: white;
+    color: var(--dark);
+}
+
+.filters input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.product {
+    border: 1px solid #dddddd;
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.product:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 35px #00000012;
+}
+
+.product img {
+    width: 100%;
+    height: 240px;
+    object-fit: contain;
+}
+
+.product h3 {
+    font-size: 22px;
+    margin: 15px 0;
+}
+
+.product p {
+    color: var(--gray);
+    margin-bottom: 15px;
+}
+
+.product .price {
+    font-size: 30px;
+    color: black;
+    font-weight: 900;
+    margin: 20px 0;
+}
+
+.price small {
+    font-size: 14px;
+    font-weight: normal;
+    color: var(--gray);
+}
+
+.product button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.product .details {
+    background: #eeeeee;
+    color: var(--dark);
+}
+
+.product .details:hover {
+    background: #dddddd;
+}
+
+/* О компании */
+
+.about {
+    width: 85%;
+    margin: 60px auto;
+    background: var(--light);
+    padding: 60px;
+    border-radius: 25px;
+    scroll-margin-top: 110px;
+}
+
+.about h2 {
+    font-size: 36px;
+    margin: 20px 0;
+}
+
+.about p {
+    max-width: 800px;
+    color: #555555;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+/* Нижняя часть */
+
+footer {
+    background: #171717;
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+footer h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #bbbbbb;
+    margin: 10px 0;
+}
+
+/* Описание товара */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #00000099;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    z-index: 2000;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    position: relative;
+    background: white;
+    border-radius: 20px;
+    padding: 35px;
+    width: 100%;
+    max-width: 750px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-content img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+}
+
+.modal-content h2 {
+    font-size: 30px;
+    margin: 20px 0;
+}
+
+.modal-content p {
+    white-space: pre-line;
+    line-height: 1.8;
+    color: #444444;
+}
+
+.modal-price {
+    font-size: 32px;
+    font-weight: 900;
+    color: black;
+    margin: 25px 0;
+}
+
+.modal-content .close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #eeeeee;
+    color: black;
+    font-size: 25px;
+    padding: 5px 15px;
+}
+
+#modal-add {
+    width: 100%;
+}
+
+/* Затемнение */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: #00000066;
+    display: none;
+    z-index: 2500;
+}
+
+.overlay.active {
+    display: block;
+}
+
+/* Корзина */
+
+.cart-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    transform: translateX(100%);
+    width: 450px;
+    max-width: 100%;
+    height: 100%;
+    background: white;
+    padding: 25px;
+    box-shadow: -10px 0 40px #00000020;
+    display: flex;
+    flex-direction: column;
+    z-index: 3000;
+    transition: transform 0.3s;
+}
+
+.cart-panel.active {
+    transform: translateX(0);
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+#cart-items {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 0;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.cart-item img {
+    width: 80px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.cart-item h4 {
+    margin-bottom: 10px;
+}
+
+.cart-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.cart-controls button {
+    padding: 8px 13px;
+}
+
+.cart-bottom {
+    border-top: 1px solid #dddddd;
+    padding-top: 20px;
+}
+
+.cart-bottom h3 {
+    font-size: 24px;
+}
+
+.cart-bottom button {
+    width: 100%;
+    margin-top: 15px;
+}
+
+#clear-cart {
+    background: #eeeeee;
+    color: #333333;
+}
+
+/* Уведомления */
+
+.notification {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%, 150px);
+    background: #171717;
+    color: white;
+    padding: 18px 25px;
+    border-radius: 10px;
+    z-index: 4000;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.notification.active {
+    transform: translate(-50%, 0);
+    opacity: 1;
+}
+
+/* Телефон */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 20px;
+        font-size: 14px;
+    }
+
+    .advantages {
+        grid-template-columns: repeat(2, 1fr);
+        width: 92%;
+    }
+
+    main {
+        width: 92%;
+        padding: 25px;
+        min-height: 420px;
+    }
+
+    .catalog {
+        width: 92%;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .filters input,
+    .filters select {
+        width: 100%;
+    }
+
+    .about {
+        width: 92%;
+        padding: 25px;
+    }
+
+    .modal-content {
+        padding: 25px;
+    }
+
+    .cart-panel {
+        padding: 18px;
+    }
+}
